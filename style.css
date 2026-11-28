@@ -1,0 +1,607 @@
+/* =========================================================
+   PARA VALE — Carta doblada con sello de lacre
+   Paleta: papel de algodón cálido / oro envejecido
+   ========================================================= */
+
+:root {
+  --bg: #f3ecdd;
+  --bg-vignette: #e6dac2;
+  --paper: #fffaf1;
+  --paper-mid: #f6ecda;
+  --paper-shade: #eadcc1;
+  --ink: #3a3229;
+  --ink-soft: #7a6f5f;
+  --ink-faint: #a89c86;
+
+  --wax-light: #dfa944;
+  --wax-base: #bf8726;
+  --wax-deep: #8b5c12;
+  --wax-emboss: #6e450b;
+
+  --accent-yellow: #cf9f3f;
+  --accent-blue: #7c93a8;
+
+  --shadow-soft: rgba(58, 45, 24, 0.16);
+  --shadow-strong: rgba(50, 38, 20, 0.28);
+
+  --font-body: "EB Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Parisienne", cursive;
+
+  --packet-w: min(82vw, 350px);
+  --packet-h: calc(var(--packet-w) * 0.64);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 25%, var(--bg) 0%, var(--bg-vignette) 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Textura sutil de papel artesanal */
+.paper-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.4  0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   STAGE
+   ========================================================= */
+
+.stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+/* =========================================================
+   CARTA DOBLADA Y SELLO DE LACRE
+   ========================================================= */
+
+.packet-wrap {
+  position: relative;
+  width: var(--packet-w);
+  height: var(--packet-h);
+  perspective: 1500px;
+  transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s;
+}
+
+.packet-wrap.is-hidden {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.packet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  transform-style: preserve-3d;
+}
+
+/* Panel central visible cuando se levantan las solapas */
+.packet-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-mid) 100%);
+  box-shadow: 0 18px 42px var(--shadow-soft), 0 3px 8px var(--shadow-soft);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Líneas tenues de escritura que asoman un instante al desdoblar */
+.packet-core-lines {
+  width: 72%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0.16;
+}
+
+.packet-core-lines span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.packet-core-lines span:nth-child(2) {
+  width: 88%;
+}
+
+.packet-core-lines span:nth-child(3) {
+  width: 94%;
+}
+
+.packet-core-lines span:nth-child(4) {
+  width: 62%;
+}
+
+/* Solapas superior e inferior */
+.fold-flap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.45, 0.05, 0.25, 1);
+  will-change: transform;
+}
+
+.fold-flap--top {
+  top: 0;
+  height: 56%;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  z-index: 4;
+}
+
+.fold-flap--top[data-open="true"] {
+  transform: rotateX(-168deg);
+}
+
+.fold-flap--bottom {
+  bottom: 0;
+  height: 50%;
+  transform-origin: bottom center;
+  transform: rotateX(0deg);
+  z-index: 3;
+}
+
+.fold-flap--bottom[data-open="true"] {
+  transform: rotateX(168deg);
+}
+
+.fold-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.fold-flap--top .fold-face--front {
+  background: linear-gradient(175deg, var(--paper) 0%, var(--paper-mid) 78%, var(--paper-shade) 100%);
+  border-bottom: 1px solid rgba(58, 45, 24, 0.12);
+  box-shadow: 0 6px 16px rgba(58, 45, 24, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 16px;
+}
+
+.fold-flap--bottom .fold-face--front {
+  background: linear-gradient(180deg, var(--paper-shade) 0%, var(--paper-mid) 35%, var(--paper) 100%);
+  border-top: 1px solid rgba(58, 45, 24, 0.10);
+}
+
+.fold-face--inner {
+  transform: rotateX(180deg);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-mid) 100%);
+  box-shadow: inset 0 0 18px rgba(58, 45, 24, 0.06);
+}
+
+.packet-title {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 6vw, 2.35rem);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+/* ---- Sello de lacre ---- */
+.wax-seal {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  z-index: 6;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  border-radius: 51% 49% 47% 53% / 48% 52% 48% 52%;
+  background: radial-gradient(circle at 34% 30%, var(--wax-light) 0%, var(--wax-base) 56%, var(--wax-deep) 100%);
+  box-shadow:
+    0 8px 18px rgba(58, 38, 10, 0.34),
+    0 2px 5px rgba(58, 38, 10, 0.28),
+    inset 0 2px 4px rgba(255, 238, 194, 0.55),
+    inset 0 -3px 6px rgba(74, 45, 6, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.45s cubic-bezier(0.3, 0.85, 0.35, 1), opacity 0.4s ease, box-shadow 0.25s ease;
+}
+
+.packet:not([aria-disabled="true"]):hover .wax-seal {
+  transform: translate(-50%, -50%) rotate(-1deg) scale(1.06);
+  box-shadow:
+    0 10px 24px rgba(139, 92, 18, 0.40),
+    0 2px 6px rgba(58, 38, 10, 0.28),
+    inset 0 2px 5px rgba(255, 242, 204, 0.65),
+    inset 0 -3px 6px rgba(74, 45, 6, 0.5);
+}
+
+.wax-seal-rim {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(110, 69, 11, 0.42);
+  box-shadow:
+    inset 0 2px 4px rgba(74, 45, 6, 0.32),
+    0 1px 1px rgba(255, 236, 188, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wax-emboss);
+}
+
+.wax-seal-sunflower {
+  filter: drop-shadow(0 1px 0 rgba(255, 236, 188, 0.38));
+}
+
+.wax-seal[data-broken="true"] {
+  opacity: 0;
+  transform: translate(-50%, -68%) rotate(14deg) scale(1.18);
+  pointer-events: none;
+}
+
+/* =========================================================
+   CARTA COMPLETA (CARA A / CARA B) — sin recortes
+   ========================================================= */
+
+.letter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.86);
+  transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 0.9, 0.3, 1);
+  perspective: 2000px;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: 5;
+}
+
+.letter[data-visible="true"] {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.letter-inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.5, 0.05, 0.15, 1);
+}
+
+.letter-inner[data-face="b"] {
+  transform: rotateY(180deg);
+}
+
+.letter-face {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.letter-face--a {
+  transform: rotateY(0deg);
+}
+
+.letter-face--b {
+  transform: rotateY(180deg);
+}
+
+.letter-photo {
+  display: block;
+  max-width: min(90vw, 520px);
+  max-height: min(82vh, 740px);
+  max-height: min(82dvh, 740px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 30px 60px var(--shadow-strong), 0 10px 22px var(--shadow-soft);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================================
+   REPRODUCTOR FLOTANTE Y EXPANDIBLE
+   ========================================================= */
+
+.player-widget {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.player-toggle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(58, 45, 24, 0.10);
+  background: rgba(255, 250, 241, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px var(--shadow-soft);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.player-toggle:active {
+  transform: scale(0.92);
+}
+
+.player-panel {
+  position: relative;
+  width: 280px;
+  max-width: calc(100vw - 36px);
+  background: rgba(255, 250, 241, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(58, 45, 24, 0.10);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px var(--shadow-soft);
+  padding: 14px 16px;
+  transform-origin: bottom right;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.player-panel[hidden] {
+  display: block !important;
+  opacity: 0;
+  transform: scale(0.85) translateY(10px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.player-minimize {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-ask-text {
+  margin: 0 20px 10px 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.player-ask-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.player-btn {
+  border: none;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease;
+}
+
+.player-btn:active {
+  transform: scale(0.96);
+}
+
+.player-btn--primary {
+  background: var(--wax-base);
+  color: #fffaf1;
+}
+
+.player-btn--ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid rgba(58, 45, 24, 0.18);
+}
+
+.player-meta {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+  padding-right: 20px;
+}
+
+.player-song-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.player-song-artist {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 8px 0 10px;
+}
+
+.player-icon-btn {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--ink-soft);
+  padding: 8px;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.player-icon-btn-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+}
+
+.player-icon-btn--play {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-time {
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  min-width: 30px;
+}
+
+.player-progress-track {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.player-progress-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(58, 45, 24, 0.15);
+}
+
+.player-progress-fill {
+  position: absolute;
+  left: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent-yellow);
+  width: 0%;
+}
+
+.player-progress-thumb {
+  position: absolute;
+  left: 0%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-yellow);
+  transform: translateX(-50%);
+  box-shadow: 0 1px 3px var(--shadow-soft);
+}
+
+.player-error {
+  margin: 8px 0 0;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .player-widget {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fold-flap,
+  .wax-seal,
+  .packet-wrap,
+  .letter,
+  .letter-inner,
+  .player-panel,
+  .player-toggle {
+    transition-duration: 0.01ms !important;
+  }
+}

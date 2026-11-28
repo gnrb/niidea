@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Para Vale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Parisienne&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <main class="stage" id="stage">
+
+    <!-- ===================== CARTA DOBLADA CON LACRE ===================== -->
+    <section class="packet-wrap" id="packetWrap" aria-label="Carta doblada con sello de lacre, toca para abrir">
+      <button class="packet" id="packetBtn" type="button" aria-label="Romper sello y desdoblar la carta">
+
+        <!-- Panel central (interior que queda al descubierto al desdoblar) -->
+        <div class="packet-core">
+          <div class="paper-texture"></div>
+          <div class="packet-core-lines" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Solapa inferior (se abre hacia abajo) -->
+        <div class="fold-flap fold-flap--bottom" id="flapBottom">
+          <div class="fold-face fold-face--front">
+            <div class="paper-texture"></div>
+          </div>
+          <div class="fold-face fold-face--inner">
+            <div class="paper-texture"></div>
+          </div>
+        </div>
+
+        <!-- Solapa superior (se abre hacia arriba) -->
+        <div class="fold-flap fold-flap--top" id="flapTop">
+          <div class="fold-face fold-face--front">
+            <div class="paper-texture"></div>
+            <span class="packet-title" id="packetTitle">Para Vale</span>
+          </div>
+          <div class="fold-face fold-face--inner">
+            <div class="paper-texture"></div>
+          </div>
+        </div>
+
+        <!-- Sello de lacre dorado con girasol -->
+        <div class="wax-seal" id="waxSeal" aria-hidden="true">
+          <div class="wax-seal-rim">
+            <svg class="wax-seal-sunflower" viewBox="0 0 64 64" width="38" height="38" fill="none">
+              <g fill="currentColor" opacity="0.88">
+                <ellipse cx="32" cy="12" rx="3.4" ry="8.5" />
+                <ellipse cx="32" cy="52" rx="3.4" ry="8.5" />
+                <ellipse cx="12" cy="32" rx="8.5" ry="3.4" />
+                <ellipse cx="52" cy="32" rx="8.5" ry="3.4" />
+                <ellipse cx="17.8" cy="17.8" rx="3.4" ry="8.5" transform="rotate(-45 17.8 17.8)" />
+                <ellipse cx="46.2" cy="46.2" rx="3.4" ry="8.5" transform="rotate(-45 46.2 46.2)" />
+                <ellipse cx="46.2" cy="17.8" rx="3.4" ry="8.5" transform="rotate(45 46.2 17.8)" />
+                <ellipse cx="17.8" cy="46.2" rx="3.4" ry="8.5" transform="rotate(45 17.8 46.2)" />
+              </g>
+              <g fill="currentColor" opacity="0.62">
+                <ellipse cx="24.3" cy="13.5" rx="2.6" ry="7" transform="rotate(-22.5 24.3 13.5)" />
+                <ellipse cx="39.7" cy="50.5" rx="2.6" ry="7" transform="rotate(-22.5 39.7 50.5)" />
+                <ellipse cx="39.7" cy="13.5" rx="2.6" ry="7" transform="rotate(22.5 39.7 13.5)" />
+                <ellipse cx="24.3" cy="50.5" rx="2.6" ry="7" transform="rotate(22.5 24.3 50.5)" />
+                <ellipse cx="13.5" cy="24.3" rx="7" ry="2.6" transform="rotate(22.5 13.5 24.3)" />
+                <ellipse cx="50.5" cy="39.7" rx="7" ry="2.6" transform="rotate(22.5 50.5 39.7)" />
+                <ellipse cx="50.5" cy="24.3" rx="7" ry="2.6" transform="rotate(-22.5 50.5 24.3)" />
+                <ellipse cx="13.5" cy="39.7" rx="7" ry="2.6" transform="rotate(-22.5 13.5 39.7)" />
+              </g>
+              <circle cx="32" cy="32" r="9.2" fill="currentColor" opacity="0.95" />
+              <circle cx="32" cy="32" r="6.2" stroke="rgba(255,244,214,0.45)" stroke-width="1.2"
+                stroke-dasharray="1.8 2.2" />
+            </svg>
+          </div>
+        </div>
+
+      </button>
+    </section>
+
+    <!-- ===================== CARTA ABIERTA (CARA A / CARA B) ===================== -->
+    <article class="letter" id="letter" aria-label="Carta para Vale" aria-hidden="true">
+      <div class="letter-inner" id="letterInner">
+
+        <div class="letter-face letter-face--a">
+          <img class="letter-photo" id="letterPhotoA" alt="Carta manuscrita para Vale — Cara A" />
+        </div>
+
+        <div class="letter-face letter-face--b">
+          <img class="letter-photo" id="letterPhotoB" alt="Carta manuscrita para Vale — Cara B" />
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ===================== REPRODUCTOR FLOTANTE ===================== -->
+    <div class="player-widget" id="playerWidget">
+
+      <div class="player-panel" id="playerPanel" hidden>
+
+        <button class="player-minimize" id="btnMinimize" type="button" aria-label="Minimizar reproductor">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" fill="currentColor" />
+          </svg>
+        </button>
+
+        <div class="player-ask" id="playerAsk">
+          <p class="player-ask-text">¿Quieres escucharla?</p>
+          <div class="player-ask-actions">
+            <button class="player-btn player-btn--primary" id="btnListen" type="button">Escuchar</button>
+            <button class="player-btn player-btn--ghost" id="btnSkip" type="button">Ahora no</button>
+          </div>
+        </div>
+
+        <div class="player-full" id="playerFull" hidden>
+          <div class="player-meta">
+            <span class="player-song-title" id="playerSongTitle"></span>
+            <span class="player-song-artist" id="playerSongArtist"></span>
+          </div>
+
+          <div class="player-controls">
+            <button class="player-icon-btn" id="btnBack5" type="button" aria-label="Retroceder 5 segundos">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor" />
+              </svg>
+              <span class="player-icon-btn-label">5s</span>
+            </button>
+
+            <button class="player-icon-btn player-icon-btn--play" id="btnPlayPause" type="button"
+              aria-label="Reproducir">
+              <svg id="iconPlay" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M8 5v14l11-7z" fill="currentColor" />
+              </svg>
+              <svg id="iconPause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden>
+                <path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" />
+              </svg>
+            </button>
+
+            <button class="player-icon-btn" id="btnFwd5" type="button" aria-label="Avanzar 5 segundos">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M12 5V1l5 5-5 5V7a5 5 0 1 0 5 5h2a7 7 0 1 1-7-7z" fill="currentColor" />
+              </svg>
+              <span class="player-icon-btn-label">5s</span>
+            </button>
+          </div>
+
+          <div class="player-progress-row">
+            <span class="player-time" id="timeCurrent">0:00</span>
+            <div class="player-progress-track" id="progressTrack">
+              <div class="player-progress-fill" id="progressFill"></div>
+              <div class="player-progress-thumb" id="progressThumb"></div>
+            </div>
+            <span class="player-time" id="timeDuration">0:00</span>
+          </div>
+
+          <p class="player-error" id="playerError" hidden>No se pudo cargar la canción.</p>
+        </div>
+      </div>
+
+      <button class="player-toggle" id="playerToggle" type="button" aria-label="Abrir música">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+            fill="currentColor" />
+        </svg>
+      </button>
+
+    </div>
+
+    <audio id="audio" preload="none"></audio>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
